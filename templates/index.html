@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Student Result Predictor</h1>
+        <p class="subtitle">Enter student details to predict Pass or Fail</p>
+
+        <form action="/predict" method="POST">
+            <div class="form-group">
+                <label for="study_hours">Study Hours</label>
+                <input type="number" step="any" name="study_hours" id="study_hours"
+                       placeholder="e.g. 5" value="{{ study_hours if study_hours is defined else '' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="sleep_hours">Sleep Hours</label>
+                <input type="number" step="any" name="sleep_hours" id="sleep_hours"
+                       placeholder="e.g. 7" value="{{ sleep_hours if sleep_hours is defined else '' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="attendance_percentage">Attendance Percentage</label>
+                <input type="number" step="any" name="attendance_percentage" id="attendance_percentage"
+                       placeholder="e.g. 80" value="{{ attendance_percentage if attendance_percentage is defined else '' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="previous_scores">Previous Scores</label>
+                <input type="number" step="any" name="previous_scores" id="previous_scores"
+                       placeholder="e.g. 70" value="{{ previous_scores if previous_scores is defined else '' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="exam_score">Exam Score</label>
+                <input type="number" step="any" name="exam_score" id="exam_score"
+                       placeholder="e.g. 75" value="{{ exam_score if exam_score is defined else '' }}" required>
+            </div>
+
+            <button type="submit">Predict Result</button>
+        </form>
+
+        {% if prediction_text %}
+            <div class="result">
+                <h2>{{ prediction_text }}</h2>
+                {% if confidence_text %}
+                    <p>{{ confidence_text }}</p>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
