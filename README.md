@@ -61,3 +61,14 @@ student-result-predictor/
 │   └── index.html
 └── static/
     └── style.css
+
+    ## Screenshots
+
+### Home Page
+![Home Page](screenshots/home-page.jpg)
+
+### Prediction Result
+![Prediction Result](screenshots/prediction-result.jpg)
+
+### Model Evaluation
+![Model Evaluation](screenshots/model-evaluation.jpg)
